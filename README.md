@@ -1,3 +1,5 @@
+# WallPanel v1.1.22
+
 ## Recent Improvements
 
 ### Browser Engine

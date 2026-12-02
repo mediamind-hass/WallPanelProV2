@@ -1,0 +1,36 @@
+name: Release Prod Debug APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: gradle
+
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    - name: Build Prod Debug APK
+      run: ./gradlew :WallPanelPro:assembleProdDebug
+
+    - name: Publish APKs to GitHub Releases
+      uses: softprops/action-gh-release@v2
+      with:
+        files: WallPanelPro/build/outputs/apk/prod/debug/*.apk
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

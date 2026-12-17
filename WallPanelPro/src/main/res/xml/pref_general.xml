@@ -89,6 +89,12 @@
             android:title="@string/title_use_geckoview"
             android:summary="@string/summary_use_geckoview"/>
 
+        <SwitchPreference
+            android:defaultValue="@string/default_use_vitro"
+            android:key="@string/key_use_vitro"
+            android:title="@string/title_use_vitro"
+            android:summary="@string/summary_use_vitro"/>
+
         <EditTextPreference
             android:defaultValue="@string/default_use_geckoview_suspend_seconds"
             android:key="@string/key_use_geckoview_suspend_seconds"

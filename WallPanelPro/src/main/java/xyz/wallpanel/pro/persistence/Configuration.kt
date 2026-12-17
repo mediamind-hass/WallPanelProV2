@@ -372,6 +372,13 @@ constructor(private val context: Context, private val sharedPreferences: SharedP
             settingsUpdated()
         }
 
+    var useVitro: Boolean
+        get() = getBoolPref(R.string.key_use_vitro, R.string.default_use_vitro)
+        set(value) {
+            sharedPreferences.edit().putBoolean(context.getString(R.string.key_use_vitro), value).apply()
+            settingsUpdated()
+        }
+
     // How long the screen can stay off before the GeckoView session is torn down to stop
     // background CPU use.
     val geckoViewSuspendSeconds: Int

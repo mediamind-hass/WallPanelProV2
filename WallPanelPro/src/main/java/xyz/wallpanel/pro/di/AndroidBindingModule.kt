@@ -82,4 +82,7 @@ internal abstract class AndroidBindingModule {
 
     @ContributesAndroidInjector
     internal abstract fun scheduledTasksSettings(): ScheduledTasksFragment
+
+    @ContributesAndroidInjector
+    internal abstract fun sendspinSettings(): SendspinSettingsFragment
 }

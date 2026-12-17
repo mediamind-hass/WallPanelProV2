@@ -379,6 +379,23 @@ constructor(private val context: Context, private val sharedPreferences: SharedP
             settingsUpdated()
         }
 
+    var sendspinEnabled: Boolean
+        get() = getBoolPref(R.string.key_sendspin_enabled, R.string.default_sendspin_enabled)
+        set(value) {
+            sharedPreferences.edit().putBoolean(context.getString(R.string.key_sendspin_enabled), value).apply()
+            settingsUpdated()
+        }
+
+    val sendspinName: String
+        get() = getStringPref(R.string.key_sendspin_name, R.string.default_sendspin_name)
+
+    var sendspinFlac: Boolean
+        get() = getBoolPref(R.string.key_sendspin_flac, R.string.default_sendspin_flac)
+        set(value) {
+            sharedPreferences.edit().putBoolean(context.getString(R.string.key_sendspin_flac), value).apply()
+            settingsUpdated()
+        }
+
     // How long the screen can stay off before the GeckoView session is torn down to stop
     // background CPU use.
     val geckoViewSuspendSeconds: Int

@@ -26,7 +26,6 @@ import androidx.core.view.MenuProvider
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.Navigation
 import androidx.preference.EditTextPreference
-import androidx.preference.SwitchPreference
 import dagger.android.support.AndroidSupportInjection
 import xyz.wallpanel.pro.R
 import xyz.wallpanel.pro.ui.activities.SettingsActivity
@@ -72,8 +71,13 @@ class SendspinSettingsFragment : BaseSettingsFragment() {
         }, viewLifecycleOwner, Lifecycle.State.RESUMED)
 
         val namePref = findPreference<EditTextPreference>(getString(R.string.key_sendspin_name))
-        if (namePref != null) {
-            bindPreferenceSummaryToValue(namePref)
+        namePref?.let { pref ->
+            if (pref.text.isNullOrBlank()) {
+                pref.summary = getString(R.string.summary_sendspin_name)
+            } else {
+                pref.summary = pref.text
+            }
+            bindPreferenceSummaryToValue(pref)
         }
     }
 }

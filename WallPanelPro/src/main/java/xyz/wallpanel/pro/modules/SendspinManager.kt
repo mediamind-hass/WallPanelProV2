@@ -30,26 +30,33 @@ class SendspinManager(private val context: Context, private val configuration: C
     private var sendspinPlayer: SendspinPlayer? = null
 
     fun start() {
+        if (!configuration.sendspinEnabled) {
+            stop()
+            return
+        }
         if (sendspinPlayer != null) return
         try {
+            val customName = configuration.sendspinName
+            val speakerName = if (customName.isNotBlank()) customName else (Build.MODEL ?: "WallPanel Device")
+
             sendspinPlayer = SendspinPlayer(
                 context,
                 MemoryStore(),
                 SendspinPlayer.Identity(
-                    name = Build.MODEL ?: "WallPanel Device",
+                    name = speakerName,
                     productName = "WallPanel Pro V2",
                     manufacturer = Build.MANUFACTURER ?: "WallPanel",
                     softwareVersion = "1.1.22",
                 ),
                 object : SendspinPlayer.Settings {
                     override val server = SendspinPlayer.AUTO
-                    override val flac = true
+                    override val flac = configuration.sendspinFlac
                     override val unpairedAccess = false
                 },
                 homeAssistantUrl = { configuration.appLaunchUrl }
             )
             sendspinPlayer?.start()
-            Timber.i("Sendspin audio player started successfully")
+            Timber.i("Sendspin audio player started successfully as '%s'", speakerName)
         } catch (e: Exception) {
             Timber.e(e, "Error starting Sendspin audio player")
         }

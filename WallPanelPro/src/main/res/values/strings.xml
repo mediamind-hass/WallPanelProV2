@@ -417,12 +417,15 @@
     <!-- Sendspin Settings -->
     <string name="pref_sendspin_category_title">Sendspin Audio Player</string>
     <string name="key_sendspin_enabled">pref_sendspin_enabled</string>
+    <string name="default_sendspin_enabled">false</string>
     <string name="title_sendspin_enabled">Enable Sendspin Speaker</string>
     <string name="summary_sendspin_enabled">Enable Glassworks Sendspin synced audio player for Music Assistant / Home Assistant.</string>
     <string name="key_sendspin_name">pref_sendspin_name</string>
+    <string name="default_sendspin_name"></string>
     <string name="title_sendspin_name">Speaker Name</string>
     <string name="summary_sendspin_name">Friendly name for Music Assistant (leave blank for device model).</string>
     <string name="key_sendspin_flac">pref_sendspin_flac</string>
+    <string name="default_sendspin_flac">true</string>
     <string name="title_sendspin_flac">High Quality FLAC Audio</string>
     <string name="summary_sendspin_flac">Stream audio using lossless FLAC compression (recommended).</string>
     <string name="dialog_title_edit_schedule">Edit Task</string>

@@ -139,6 +139,7 @@ class WallPanelService : LifecycleService(), MQTTModule.MQTTListener {
     private var screenWakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
     private var keyguardLock: KeyguardManager.KeyguardLock? = null
+    private var sendspinManager: SendspinManager? = null
     private var audioPlayer: MediaPlayer? = null
     private var audioPlayerBusy: Boolean = false
     private var httpServer: AsyncHttpServer? = null
@@ -271,6 +272,9 @@ class WallPanelService : LifecycleService(), MQTTModule.MQTTListener {
         configureAudioPlayer()
         configureTextToSpeech()
         startSensors()
+
+        sendspinManager = SendspinManager(this, configuration)
+        sendspinManager?.start()
 
         val filter = IntentFilter()
         filter.addAction(BROADCAST_EVENT_URL_CHANGE)
@@ -439,6 +443,8 @@ class WallPanelService : LifecycleService(), MQTTModule.MQTTListener {
         mjpegHandler.removeCallbacksAndMessages(null)
         cameraProfileHandler.removeCallbacksAndMessages(null)
         discoveryExecutor.shutdown()
+        sendspinManager?.stop()
+        sendspinManager = null
     }
 
     override fun onBind(intent: Intent): IBinder {

@@ -247,6 +247,11 @@
             android:title="@string/title_scheduled_tasks"
             android:summary="@string/summary_scheduled_tasks"/>
 
+        <Preference
+            android:key="button_key_sendspin"
+            android:title="@string/pref_sendspin_category_title"
+            android:summary="Configure Sendspin synced audio player settings."/>
+
     </PreferenceCategory>
 
     <Preference

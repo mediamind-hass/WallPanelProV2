@@ -138,6 +138,8 @@ class SettingsFragment : BaseSettingsFragment() {
         findPreference<EditTextPreference>(PREF_SETTINGS_WEB_SCREENSAVER_URL) as EditTextPreference
     }
 
+    private var sendspinPreference: Preference? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
@@ -250,6 +252,7 @@ class SettingsFragment : BaseSettingsFragment() {
         mqttPreference = findPreference("button_key_mqtt")
         httpPreference = findPreference("button_key_http")
         sensorsPreference = findPreference("button_key_sensors")
+        sendspinPreference = findPreference("button_key_sendspin")
         scheduledTasksPreference = findPreference("button_key_scheduled_tasks")
         aboutPreference = findPreference("button_key_about")
         brightnessPreference = findPreference("button_key_brightness")
@@ -296,6 +299,10 @@ class SettingsFragment : BaseSettingsFragment() {
             }
             sensorsPreference?.onPreferenceClickListener = Preference.OnPreferenceClickListener { preference ->
                 view.let { Navigation.findNavController(it).navigate(R.id.sensors_action) }
+                false
+            }
+            sendspinPreference?.onPreferenceClickListener = Preference.OnPreferenceClickListener { preference ->
+                view.let { Navigation.findNavController(it).navigate(R.id.sendspin_action) }
                 false
             }
             scheduledTasksPreference?.onPreferenceClickListener = Preference.OnPreferenceClickListener { preference ->

@@ -22,6 +22,7 @@
         <action android:id="@+id/mqtt_action" app:destination="@id/mqtt_fragment"/>
         <action android:id="@+id/http_action" app:destination="@id/http_fragment"/>
         <action android:id="@+id/sensors_action" app:destination="@id/sensors_fragment"/>
+        <action android:id="@+id/sendspin_action" app:destination="@id/sendspin_fragment"/>
         <action android:id="@+id/scheduled_tasks_action" app:destination="@id/scheduled_tasks_fragment"/>
         <action android:id="@+id/about_action" app:destination="@id/about_fragment"/>
     </fragment>
@@ -47,6 +48,12 @@
     <fragment android:id="@+id/sensors_fragment"
         android:label="@string/title_sensor_settings"
         android:name="xyz.wallpanel.pro.ui.fragments.SensorsSettingsFragment" >
+        <action android:id="@+id/settings_action" app:destination="@id/settings_fragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/sendspin_fragment"
+        android:label="@string/pref_sendspin_category_title"
+        android:name="xyz.wallpanel.pro.ui.fragments.SendspinSettingsFragment" >
         <action android:id="@+id/settings_action" app:destination="@id/settings_fragment"/>
     </fragment>
 

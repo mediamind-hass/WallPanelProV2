@@ -56,7 +56,7 @@ android {
     buildToolsVersion "36.0.0"
     defaultConfig {
         applicationId "xyz.wallpanel.pro"
-        minSdkVersion 21
+        minSdkVersion 23
         targetSdkVersion 34
         versionCode versionMajor * 10000 + versionMinor * 1000 + versionPatch * 100 + versionBuild
         versionName "${versionMajor}.${versionMinor}.${versionPatch}.${versionBuild}"
@@ -246,6 +246,9 @@ dependencies {
     // requires Android 8.0, and from 146 its native library no longer loads below it.
     // Pinned to an exact build, since release artifacts stay on Mozilla's Maven for good.
     implementation "org.mozilla.geckoview:geckoview:144.0.20251027123126"
+
+    // Sendspin - Synchronized audio player for Music Assistant / Home Assistant
+    implementation("dev.glassworks:sendspin:0.2.0")
 
     // Unit tests (JVM, no emulator)
     testImplementation 'junit:junit:4.13.2'

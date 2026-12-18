@@ -18,7 +18,6 @@ package xyz.wallpanel.pro.modules
 
 import android.content.Context
 import android.os.Build
-import dev.glassworks.sendspin.MemoryStore
 import dev.glassworks.sendspin.SendspinPlayer
 import timber.log.Timber
 import xyz.wallpanel.pro.persistence.Configuration
@@ -41,7 +40,7 @@ class SendspinManager(private val context: Context, private val configuration: C
 
             sendspinPlayer = SendspinPlayer(
                 context,
-                MemoryStore(),
+                PreferencesSendspinStore(context),
                 SendspinPlayer.Identity(
                     name = speakerName,
                     productName = "WallPanel Pro V2",

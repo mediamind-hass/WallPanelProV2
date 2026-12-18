@@ -106,8 +106,7 @@
             android:name="xyz.wallpanel.pro.network.WallPanelService"
             android:enabled="true"
             android:exported="false"
-            android:stopWithTask="true"
-            android:foregroundServiceType="dataSync|camera|microphone" />
+            android:stopWithTask="true" />
 
         <!--
           GeckoView's native crash reports land here. Gecko insists on a separate process, so

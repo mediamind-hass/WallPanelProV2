@@ -51,7 +51,7 @@ class SendspinManager(private val context: Context, private val configuration: C
                 object : SendspinPlayer.Settings {
                     override val server = SendspinPlayer.AUTO
                     override val flac = configuration.sendspinFlac
-                    override val unpairedAccess = false
+                    override val unpairedAccess = true
                 },
                 homeAssistantUrl = { configuration.appLaunchUrl }
             )

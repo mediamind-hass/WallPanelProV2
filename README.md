@@ -1,29 +1,32 @@
-# WallPanelProV2 v1.1.22
+# WallPanelProV2 v2.0.0
 
 > **⚠️ Fork & Active Continuation Notice:**  
 > `WallPanelProV2` is an active fork and continuation of the archived project [TheTimeWalker/wallpanel-android](https://github.com/TheTimeWalker/wallpanel-android) (originally created by **quadportnick**, and previously maintained by **ThanksMister** and **TheTimeWalker**). 
 > 
-> This repository introduces modern architectural improvements, enhanced performance, and robust support for legacy and modern hardware (such as Android 9 intercoms and Echo Show devices).
+> This repository introduces modern architectural improvements, enhanced performance, native rendering, synchronized audio, and robust support for legacy and modern hardware (such as Fanvill i507w intercoms and low-end tablets).
 
 ---
 
-## 🚀 Key Improvements & Features in v2.x
-- **GeckoView 144 Integration** - Embedded Mozilla Firefox rendering engine as the default browser engine, ensuring full support for modern web standards (ES2023, WebSockets, WebGL, CSS Grid) on Android 5.0+ (API 21+).
-- **Fanvil i507w & Legacy Device Support** - Full compatibility with Android 9.0 (API 28) indoor stations and touch panels with outdated system WebViews.
+## 🚀 Key Improvements & Features in v2.0.0
+- **Sendspin Audio Player Integration** - Glassworks Sendspin synchronized audio player (`SendspinManager`) for Music Assistant / Home Assistant with lossless FLAC audio streaming and seamless unpaired access.
+- **Vitro Native Rendering Engine (Labs)** - Ultra-lightweight native Android View & Canvas renderer (`xyz.wallpanel.pro.vitro`) parsing Lovelace dashboard JSON configs into native Android views (`button`, `entity`, `tile`, `entities`) with real-time WebSocket state synchronization (`HaWsTransport` & `HaDashboardClient`), eliminating web rendering overhead on resource-constrained hardware.
+- **Universal APK Architecture** - Single robust Universal APK supporting all ARM architectures (`armeabi-v7a`, `arm64-v8a`), ensuring 100% reliable installation on intercoms (Fanvill i507w) and tablets.
+- **GeckoView 144 Integration** - Embedded Mozilla Firefox rendering engine as fallback/full browser engine, ensuring full support for modern web standards (ES2023, WebSockets, WebGL, CSS Grid).
+- **Fanvill i507w & Legacy Device Support** - Full compatibility with Android 6.0+ (API 23+) indoor stations and touch panels with outdated system WebViews.
 - **Camera CPU Optimisation** - Reduced motion detection CPU usage by 85–92% through frame skipping (default: process every 5th frame) and optional low-resolution camera mode (320x240).
 - **Debug Logging Cleanup** - Removed 55+ high-frequency debug logs saving ~7.5 MB/day, reducing GC pressure and CPU overhead on low-power devices.
 - **Kotlin Coroutines Migration** - Migrated from RxJava to Kotlin Coroutines (-2.4 MB binary footprint).
-- **Build System Optimizations** - PROD RELEASE R8 minification, resource shrinking, and legacy JNI compression (`useLegacyPackaging = true`) yielding ultra-lightweight APKs (~20 MB for ARM32/Fanvil i507w and ~25 MB for ARM64).
-- **Android SDK Target 34 / Compile SDK 36** - Built for modern Android environments while maintaining backward compatibility down to Android 5.0 (API 21).
+- **Build System Optimizations** - PROD RELEASE R8 minification, resource shrinking, and legacy JNI compression yielding ultra-lightweight APKs.
+- **Android SDK Target 34 / Compile SDK 36** - Built for modern Android environments while maintaining backward compatibility down to Android 6.0 (API 23).
 
 ---
 
 ## 📥 Download
 
-Pre-compiled production-ready APK binaries (optimized per architecture: `armeabi-v7a`, `arm64-v8a`, and `universal`) are available on the [GitHub Releases Page](https://github.com/mediamind-hass/WallPanelProV2/releases). 
+Pre-compiled production-ready universal APK binaries are available on the [GitHub Releases Page](https://github.com/mediamind-hass/WallPanelProV2/releases). 
 
-- **Minimum Android Version:** Android 5.0 (API 21) or greater.
-- **Browser Engine:** Mozilla GeckoView 144 bundled natively.
+- **Minimum Android Version:** Android 6.0 (API 23) or greater.
+- **Browser Engines:** Mozilla GeckoView 144 + Vitro Native Renderer (Labs).
 
 ---
 
@@ -40,6 +43,8 @@ For issues, feature requests, or contributions, please use the [GitHub Issues Tr
 ## Features
 
 - Web Based Dashboards and Home Automation Platforms support (Home Assistant, etc.).
+- **Sendspin Synced Audio Player** for Music Assistant and Home Assistant.
+- **Vitro Native Renderer** for lightweight native dashboard performance.
 - Set application as Android Home screen (optional kiosk mode).
 - Secure settings access with customizable PIN code.
 - Camera support for streaming video, motion detection, face detection, and QR code reading.
@@ -52,7 +57,7 @@ For issues, feature requests, or contributions, please use the [GitHub Issues Tr
 
 ## Quick Start
 
-Download and install the APK from the [GitHub Releases Page](https://github.com/mediamind-hass/WallPanelProV2/releases). Open settings by clicking the dashboard floating icon (default PIN code is `1234`), set your Home Assistant / dashboard URL, and configure your MQTT broker if desired.
+Download and install the Universal APK from the [GitHub Releases Page](https://github.com/mediamind-hass/WallPanelProV2/releases). Open settings by clicking the dashboard floating icon (default PIN code is `1234`), set your Home Assistant / dashboard URL, configure Sendspin or Vitro options, and set up your MQTT broker if desired.
 
 ## Building the Application
 

@@ -35,6 +35,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.bumptech.glide.Glide
 import com.koushikdutta.async.AsyncServer
 import com.koushikdutta.async.ByteBufferList
 import com.koushikdutta.async.http.body.JSONObjectBody
@@ -1765,6 +1766,13 @@ class WallPanelService : LifecycleService(), MQTTModule.MQTTListener {
             } else if (BROADCAST_SCREENSAVER_STARTED == intent.action) {
                 Timber.i("Screensaver started")
                 isScreenSaverActive = true
+                try {
+                    Glide.get(applicationContext).clearMemory()
+                    System.gc()
+                    Timber.i("Memory maintenance: cleared Glide memory cache and requested GC during screensaver start")
+                } catch (e: Exception) {
+                    Timber.e(e, "Error during memory maintenance")
+                }
                 publishApplicationState()
             } else if (BROADCAST_SCREENSAVER_STOPPED == intent.action) {
                 Timber.i("Screensaver stopped")

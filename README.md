@@ -1,14 +1,15 @@
-# WallPanelProV2 v2.0.0
+# WallPanelProV2 v2.0.1
 
 > **⚠️ Fork & Active Continuation Notice:**  
 > `WallPanelProV2` is an active fork and continuation of the archived project [TheTimeWalker/wallpanel-android](https://github.com/TheTimeWalker/wallpanel-android) (originally created by **quadportnick**, and previously maintained by **ThanksMister** and **TheTimeWalker**). 
 > 
-> This repository introduces modern architectural improvements, enhanced performance, native rendering, synchronized audio, and robust support for legacy and modern hardware (such as Fanvill i507w intercoms and low-end tablets).
+> This repository introduces modern architectural improvements, enhanced performance, native rendering, synchronized audio, automated memory maintenance, and robust support for legacy and modern hardware (such as Fanvill i507w intercoms and low-end tablets).
 
 ---
 
-## 🚀 Key Improvements & Features in v2.0.0
-- **Sendspin Audio Player Integration** - Glassworks Sendspin synchronized audio player (`SendspinManager`) for Music Assistant / Home Assistant with lossless FLAC audio streaming and seamless unpaired access.
+## 🚀 Key Improvements & Features in v2.0.1
+- **Automated Memory Maintenance** - Proactive RAM optimization that automatically purges Glide bitmap memory caches and triggers Garbage Collection (`System.gc()`) whenever the device enters screensaver mode (`BROADCAST_SCREENSAVER_STARTED`), preventing memory bloat during 24/7 kiosk operation on low-RAM devices (Fanvill i507w and wall tablets).
+- **Sendspin Audio Player Integration** - Glassworks Sendspin synchronized audio player (`SendspinManager`) for Music Assistant / Home Assistant with lossless FLAC audio streaming and seamless unpaired access (`unpairedAccess = true`).
 - **Vitro Native Rendering Engine (Labs)** - Ultra-lightweight native Android View & Canvas renderer (`xyz.wallpanel.pro.vitro`) parsing Lovelace dashboard JSON configs into native Android views (`button`, `entity`, `tile`, `entities`) with real-time WebSocket state synchronization (`HaWsTransport` & `HaDashboardClient`), eliminating web rendering overhead on resource-constrained hardware.
 - **Universal APK Architecture** - Single robust Universal APK supporting all ARM architectures (`armeabi-v7a`, `arm64-v8a`), ensuring 100% reliable installation on intercoms (Fanvill i507w) and tablets.
 - **GeckoView 144 Integration** - Embedded Mozilla Firefox rendering engine as fallback/full browser engine, ensuring full support for modern web standards (ES2023, WebSockets, WebGL, CSS Grid).
@@ -45,6 +46,7 @@ For issues, feature requests, or contributions, please use the [GitHub Issues Tr
 - Web Based Dashboards and Home Automation Platforms support (Home Assistant, etc.).
 - **Sendspin Synced Audio Player** for Music Assistant and Home Assistant.
 - **Vitro Native Renderer** for lightweight native dashboard performance.
+- **Automated Memory Maintenance** during idle/screensaver states.
 - Set application as Android Home screen (optional kiosk mode).
 - Secure settings access with customizable PIN code.
 - Camera support for streaming video, motion detection, face detection, and QR code reading.

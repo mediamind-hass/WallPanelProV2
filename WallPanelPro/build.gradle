@@ -22,9 +22,9 @@ plugins {
     id 'com.github.sgtsilvio.gradle.android-retrofix' version '0.5.0'
 }
 
-def versionMajor = 1
-def versionMinor = 1
-def versionPatch = 22
+def versionMajor = 2
+def versionMinor = 0
+def versionPatch = 1
 def versionBuild = 0 // bump for dog food builds, public betas, etc.
 
 // HA/MQTT test credentials for dev-flavor builds live in local.testconfig.properties
